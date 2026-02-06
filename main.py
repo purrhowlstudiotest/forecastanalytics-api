@@ -37,6 +37,9 @@ app = FastAPI(
     version="1.0.0",
 )
 
+@app.get("/")
+def root():
+    return {"name": "ForecastAnalytics API", "status": "ok", "docs": "/docs"}
 
 class ScoreRequest(BaseModel):
     """Request body for scoring endpoints.
